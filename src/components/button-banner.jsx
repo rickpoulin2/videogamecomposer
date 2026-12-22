@@ -15,9 +15,13 @@ const ButtonBanner = ({ obj }) => {
   const styles = "button-banner " + (obj.styles ? obj.styles : "")
   const cardClass = "text-bg-" + obj.cardType
   const buttonClass = "btn btn-lg btn-outline-" + (obj.cardType === "tertiary" || obj.cardType === "light" ? "dark" : "light")
-  const buttons = obj.buttons?.map((btn, i, arr) => {
-    return <MyLink key={btn.id} obj={btn} addClasses={buttonClass} />
-  });
+  const featuredClass = "btn btn-lg featured btn-" + (obj.cardType === "tertiary" || obj.cardType === "light" ? "secondary" : "dark")
+  const featuredButtons = obj.featuredButtons?.map((btn, i, arr) =>
+    <MyLink key={btn.id} obj={btn} addClasses={featuredClass} />
+  )
+  const buttons = obj.buttons?.map((btn, i, arr) =>
+    <MyLink key={btn.id} obj={btn} addClasses={buttonClass} />
+  )
 
   return (
     <div className={styles}>
@@ -27,7 +31,8 @@ const ButtonBanner = ({ obj }) => {
             <Card.Title as="h2">{obj.title}</Card.Title>
             {subtext}
           </Col>
-          <Col>
+          <Col className="buttons">
+            {featuredButtons}
             {buttons}
           </Col>
         </Card.Body>
@@ -44,6 +49,9 @@ export const query = graphql`
     subtext
     styles
     cardType
+    featuredButtons {
+      ... MyLink
+    }
     buttons {
       ... MyLink
     }

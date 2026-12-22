@@ -1692,6 +1692,7 @@ type ContentfulComponentButtonBanner implements ContentfulReference & Contentful
   subtext: String
   styles: String
   cardType: String
+  featuredButtons: [ContentfulLink]
   buttons: [ContentfulLink]
   page: [ContentfulPage]
   spaceId: String
@@ -2963,6 +2964,7 @@ type ContentfulVideo implements ContentfulReference & ContentfulEntry & Node {
 
 type ContentfulVideoSys {
   type: String
+  revision: Int
   contentType: ContentfulVideoSysContentType
 }
 
@@ -3037,7 +3039,7 @@ type Query {
   allContentfulComponentText(filter: ContentfulComponentTextFilterInput, sort: [ContentfulComponentTextSortInput], skip: Int, limit: Int): ContentfulComponentTextConnection!
   contentfulComponentVideoShowcase(contentful_id: StringQueryOperatorInput, id: StringQueryOperatorInput, node_locale: StringQueryOperatorInput, heading: StringQueryOperatorInput, headingStyle: StringQueryOperatorInput, styles: StringQueryOperatorInput, cardType: StringQueryOperatorInput, backgroundImage: ContentfulAssetFilterInput, videos: ContentfulVideoFilterListInput, spaceId: StringQueryOperatorInput, createdAt: DateQueryOperatorInput, updatedAt: DateQueryOperatorInput, sys: ContentfulComponentVideoShowcaseSysFilterInput, page: ContentfulPageFilterListInput, parent: NodeFilterInput, children: NodeFilterListInput, internal: InternalFilterInput): ContentfulComponentVideoShowcase
   allContentfulComponentVideoShowcase(filter: ContentfulComponentVideoShowcaseFilterInput, sort: [ContentfulComponentVideoShowcaseSortInput], skip: Int, limit: Int): ContentfulComponentVideoShowcaseConnection!
-  contentfulComponentButtonBanner(contentful_id: StringQueryOperatorInput, id: StringQueryOperatorInput, node_locale: StringQueryOperatorInput, title: StringQueryOperatorInput, subtext: StringQueryOperatorInput, styles: StringQueryOperatorInput, cardType: StringQueryOperatorInput, buttons: ContentfulLinkFilterListInput, page: ContentfulPageFilterListInput, spaceId: StringQueryOperatorInput, createdAt: DateQueryOperatorInput, updatedAt: DateQueryOperatorInput, sys: ContentfulComponentButtonBannerSysFilterInput, parent: NodeFilterInput, children: NodeFilterListInput, internal: InternalFilterInput): ContentfulComponentButtonBanner
+  contentfulComponentButtonBanner(contentful_id: StringQueryOperatorInput, id: StringQueryOperatorInput, node_locale: StringQueryOperatorInput, title: StringQueryOperatorInput, subtext: StringQueryOperatorInput, styles: StringQueryOperatorInput, cardType: StringQueryOperatorInput, featuredButtons: ContentfulLinkFilterListInput, buttons: ContentfulLinkFilterListInput, page: ContentfulPageFilterListInput, spaceId: StringQueryOperatorInput, createdAt: DateQueryOperatorInput, updatedAt: DateQueryOperatorInput, sys: ContentfulComponentButtonBannerSysFilterInput, parent: NodeFilterInput, children: NodeFilterListInput, internal: InternalFilterInput): ContentfulComponentButtonBanner
   allContentfulComponentButtonBanner(filter: ContentfulComponentButtonBannerFilterInput, sort: [ContentfulComponentButtonBannerSortInput], skip: Int, limit: Int): ContentfulComponentButtonBannerConnection!
   contentfulComponentContentCard(contentful_id: StringQueryOperatorInput, id: StringQueryOperatorInput, node_locale: StringQueryOperatorInput, styles: StringQueryOperatorInput, fancyHeading: StringQueryOperatorInput, cardType: StringQueryOperatorInput, image: ContentfulAssetFilterInput, content: RichTextFilterInput, buttons: ContentfulLinkFilterListInput, name: StringQueryOperatorInput, page: ContentfulPageFilterListInput, spaceId: StringQueryOperatorInput, createdAt: DateQueryOperatorInput, updatedAt: DateQueryOperatorInput, sys: ContentfulComponentContentCardSysFilterInput, parent: NodeFilterInput, children: NodeFilterListInput, internal: InternalFilterInput): ContentfulComponentContentCard
   allContentfulComponentContentCard(filter: ContentfulComponentContentCardFilterInput, sort: [ContentfulComponentContentCardSortInput], skip: Int, limit: Int): ContentfulComponentContentCardConnection!
@@ -4620,6 +4622,7 @@ input ContentfulComponentButtonBannerFilterInput {
   subtext: StringQueryOperatorInput
   styles: StringQueryOperatorInput
   cardType: StringQueryOperatorInput
+  featuredButtons: ContentfulLinkFilterListInput
   buttons: ContentfulLinkFilterListInput
   page: ContentfulPageFilterListInput
   spaceId: StringQueryOperatorInput
@@ -5081,6 +5084,7 @@ input ContentfulComponentButtonBannerFieldSelector {
   subtext: FieldSelectorEnum
   styles: FieldSelectorEnum
   cardType: FieldSelectorEnum
+  featuredButtons: ContentfulLinkFieldSelector
   buttons: ContentfulLinkFieldSelector
   page: ContentfulPageFieldSelector
   spaceId: FieldSelectorEnum
@@ -5538,6 +5542,7 @@ input ContentfulComponentButtonBannerSortInput {
   subtext: SortOrderEnum
   styles: SortOrderEnum
   cardType: SortOrderEnum
+  featuredButtons: ContentfulLinkSortInput
   buttons: ContentfulLinkSortInput
   page: ContentfulPageSortInput
   spaceId: SortOrderEnum
@@ -6115,6 +6120,7 @@ input ContentfulComponentVideoShowcaseSysContentTypeSysFilterInput {
 
 input ContentfulVideoSysFilterInput {
   type: StringQueryOperatorInput
+  revision: IntQueryOperatorInput
   contentType: ContentfulVideoSysContentTypeFilterInput
 }
 
@@ -6187,6 +6193,7 @@ input ContentfulVideoFieldSelector {
 
 input ContentfulVideoSysFieldSelector {
   type: FieldSelectorEnum
+  revision: FieldSelectorEnum
   contentType: ContentfulVideoSysContentTypeFieldSelector
 }
 
@@ -6271,6 +6278,7 @@ input ContentfulVideoSortInput {
 
 input ContentfulVideoSysSortInput {
   type: SortOrderEnum
+  revision: SortOrderEnum
   contentType: ContentfulVideoSysContentTypeSortInput
 }
 

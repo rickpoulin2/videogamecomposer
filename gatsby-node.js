@@ -109,6 +109,7 @@ exports.createSchemaCustomization = ({ actions }) => {
     subtext: String
     styles: String
     cardType: String
+    featuredButtons: [ContentfulLink] @link(from: "featuredButtons___NODE")
     buttons: [ContentfulLink] @link(from: "buttons___NODE")
   }
   type ContentfulComponentContentList implements ContentfulEntry {

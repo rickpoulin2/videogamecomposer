@@ -14,11 +14,26 @@
             width: 20px;
         }
 
-        div:last-child {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
+        .buttons {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-rows: 1fr 1fr;
             gap: 0.5em;
+
+            .btn {
+                align-content: center;
+            }
+
+            .featured {
+                grid-row: span 2;
+            }
+
+            @media only screen and (min-width: 992px) {
+                display: flex;
+                flex: 2;
+                /*flex-wrap: wrap;*/
+                justify-content: flex-end;
+            }
         }
     }
 }
